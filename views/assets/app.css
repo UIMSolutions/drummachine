@@ -1,0 +1,31 @@
+.tempo { width: min(260px, 60vw); }
+#bpm-value { min-width: 2.5rem; font-variant-numeric: tabular-nums; }
+#base-note { width: 6rem; }
+
+/* Raster: LED, Instrument, 16 Steps, Mute, Lautstärke; schmale Fenster scrollen waagerecht */
+.machine-scroll { overflow-x: auto; }
+.machine { min-width: 860px; display: grid; gap: 4px; }
+.track { display: grid; align-items: center; gap: 4px;
+         grid-template-columns: 12px 8.5rem repeat(16, minmax(1.75rem, 1fr)) 2.4rem 7rem; }
+.track .form-select { margin-right: 4px; }
+.led { width: 10px; height: 10px; border-radius: 50%; background: #2b3648; }
+.led.on { background: #33cc33; box-shadow: 0 0 8px #33cc33; }
+.head { text-align: center; font-size: .75rem; border-radius: 4px; color: #8a97ab; }
+.head.now { background: #ff8800; color: #1a1206; font-weight: 700; }
+.cell { height: 2.4rem; border: 1px solid #3a475c; border-radius: 6px; background: #1f2a3a; cursor: pointer; }
+/* jeder zweite Schlag etwas heller, damit die Viertel erkennbar sind */
+.cell:nth-of-type(8n+5), .cell:nth-of-type(8n+6), .cell:nth-of-type(8n+7), .cell:nth-of-type(8n+8) { background: #2b394e; }
+.cell:hover { border-color: #8a97ab; }
+.cell[aria-pressed=true] { background: #2fb344; border-color: #58d46d; }
+.cell.now { outline: 2px solid #ff8800; outline-offset: -1px; }
+.cell:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.mute[aria-pressed=true] { background: #f59f00; color: #1a1206; }
+#record[aria-pressed=true] { background: #d63939; color: #fff; }
+
+.pattern-list { max-height: 14rem; overflow-y: auto; }
+.btn-plain { background: none; border: 0; color: inherit; padding: .5rem .75rem; }
+
+#dialog { height: fit-content; width: min(760px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); margin: auto; overflow: auto; }
+#dialog-body { outline: 0; }
+#dialog::backdrop { background: rgba(0, 0, 0, .6); }
+#dialog:not([open]) { display: none; }

@@ -1,0 +1,8 @@
+name "drummachine"
+description "16-Step Drum Machine in D mit GtkD (GTK 3) und SDL2-Audio"
+authors "you"
+license "MIT"
+targetType "executable"
+dependency "gtk-d:gtkd" version="~>3.11.0"
+dependency "bindbc-sdl" version="~>1.4.2"
+versions "SDL_2_0_14"

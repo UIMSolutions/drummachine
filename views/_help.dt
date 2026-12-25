@@ -1,0 +1,30 @@
+- import std.string : splitLines;
+h2= view.t("help.title")
+p= view.t("help.intro")
+- foreach (topic; view.helpTopics)
+	h3= view.t("help." ~ topic ~ ".title")
+	ul
+		- foreach (line; view.help(topic).splitLines)
+			li= line
+	- if (topic == "text")
+		pre.
+			bpm=120
+			Kick=x...x...x...x...
+			Snare=....x.......x...
+h3= view.t("help.shortcuts.title")
+- immutable ctrl = view.t("key.ctrl"), space = view.t("key.space");
+- string[2][] shortcuts = [["F1", "help.title"], [ctrl ~ " + " ~ space, "help.key.play"], [ctrl ~ " + R", "help.key.record"], [ctrl ~ " + S", "help.key.save"], ["Alt + 1 … 8", "help.key.trigger"], ["← ↑ → ↓", "help.key.move"], [space, "help.key.toggle"]];
+table.table.table-sm
+	tbody
+		- foreach (s; shortcuts)
+			tr
+				td.text-nowrap
+					kbd= s[0]
+				td= view.t(s[1])
+h3= view.t("help.trouble.title")
+ul
+	li= view.t("help.trouble.sound")
+	- if (!view.desktop)
+		li= view.t("help.trouble.where")
+	li= view.t("help.trouble.midi")
+	li= view.t("help.trouble.connection")

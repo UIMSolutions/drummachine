@@ -1,0 +1,28 @@
+name "drummachine"
+description "16-Step Drum Machine in D: vibe.d, tabler.io und htmx, als Server oder im webview-Fenster"
+authors "Ozan Nurettin Süel"
+copyright "Copyright © 2026, Ozan Nurettin Süel"
+license "MIT"
+targetType "executable"
+targetPath "build"
+mainSourceFile "source/app.d"
+stringImportPaths "views" "config" "data"
+
+dependency "vibe-d" version="~>0.10.7"
+dependency "uim-foundation:i18n" version="~>0.2.0"
+dependency "uim-foundation:yaml" version="~>0.2.0"
+dependency "uim-domains:domain" version="~>0.2.1"
+dependency "bindbc-sdl" version="~>1.4.2"
+versions "SDL_2_0_14"
+
+// Beide Modi in einer Binärdatei: --mode=desktop (Fenster über libwebview) und --mode=server
+configuration "desktop" {
+    versions "Desktop"
+    dependency "webview" version="~>0.1.1"
+    libs "webview" platform="linux"
+}
+
+// Nur Modus "server", ohne libwebview und grafische Oberfläche
+configuration "server" {
+    targetName "drummachine-server"
+}

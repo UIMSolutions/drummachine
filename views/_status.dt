@@ -1,0 +1,3 @@
+- if (message.length)
+	div(hx-swap-oob="innerHTML:#status")
+		span(class="#{failed ? `text-danger` : ``}")= message

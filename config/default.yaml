@@ -1,0 +1,25 @@
+# Standardwerte. Umgebungsvariablen (DRUMMACHINE_*) haben Vorrang, danach die Kommandozeile.
+# auto = Fenster, wenn eingebaut, sonst Server; sonst desktop oder server
+mode: "auto"
+
+# Nur Modus server. Die Anwendung hat keine Anmeldung: Andere Adressen als 127.0.0.1
+# nur in einem vertrauenswürdigen Netz verwenden.
+bindAddress: "127.0.0.1"
+port: 8770
+# Weitere erlaubte Rechnernamen, durch Komma getrennt, z. B. "studio.local,192.168.1.20"
+allowedHosts: ""
+# Beide setzen, um HTTPS zu aktivieren (PEM-Dateien)
+tlsCertificate: ""
+tlsKey: ""
+
+# auto oder de, en, ja, fr, es, tr
+language: "auto"
+# Namen aus vibe.core.log.LogLevel, z. B. info, warn oder debug_
+logLevel: "info"
+# filesystem oder memory (Patterns gehen dann beim Beenden verloren)
+storage: "filesystem"
+# Patterns und WAV-Dateien
+patternsDir: "data/patterns"
+# leer = ~/.config/d-drummachine/settings.conf
+settingsFile: ""
+translationsDir: "data/i18n"

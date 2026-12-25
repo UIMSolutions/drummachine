@@ -1,0 +1,97 @@
+extends layout
+
+block status
+	.col-auto
+		span#connection.badge.bg-red.text-red-fg(role="status", data-on="#{view.t(`app.connected`)}", data-off="#{view.t(`app.disconnected`)}")= view.t("app.disconnected")
+
+block content
+	- import std.conv : to;
+	- if (!view.state.audioAvailable)
+		.alert.alert-warning(role="alert")= view.t("app.noAudio")
+	.card.mb-3
+		.card-body.d-flex.flex-wrap.align-items-center.gap-2
+			button#play.btn.btn-success(type="button", title="#{view.t(`transport.playTip`)}")
+				span.me-2(aria-hidden="true") ▶
+				span= view.t("transport.play")
+			button#stop.btn(type="button", title="#{view.t(`transport.stopTip`)}")
+				span.me-2(aria-hidden="true") ■
+				span= view.t("transport.stop")
+			button#record.btn.btn-outline-danger(type="button", aria-pressed="false", title="#{view.t(`transport.recordTip`)}")
+				span.me-2(aria-hidden="true") ●
+				span= view.t("transport.record")
+			label.ms-3(for="bpm") BPM
+			input#bpm.form-range.tempo(type="range", min="#{view.minBpm}", max="#{view.maxBpm}", value="#{view.state.bpm}")
+			output#bpm-value.fw-bold(for="bpm")= view.state.bpm
+	.card.mb-3
+		.card-body.machine-scroll
+			.machine(role="group", aria-label="#{view.t(`grid.title`)}")
+				.track(aria-hidden="true")
+					span
+					span
+					- foreach (s; 0 .. view.steps)
+						span.head(data-step="#{s}")= s + 1
+				- foreach (t, track; view.state.tracks)
+					.track(data-track="#{t}")
+						span.led(aria-hidden="true")
+						select.instrument.form-select.form-select-sm(title="#{view.t(`grid.instrument`)}", aria-label="#{view.t(`grid.instrument`)} #{t + 1}")
+							- foreach (i, name; view.instruments)
+								option(value="#{i}", selected=i == track.instrument)= name
+						- foreach (s; 0 .. view.steps)
+							button.cell(type="button", data-step="#{s}", aria-pressed="#{track.steps[s] == 'x' ? `true` : `false`}", aria-label="#{view.cellLabel(t, s)}", tabindex="#{t == 0 && s == 0 ? 0 : -1}")
+						button.mute.btn.btn-sm.btn-outline-warning(type="button", aria-pressed="#{track.muted}", title="#{view.t(`grid.mute`)}", aria-label="#{view.t(`grid.mute`)} #{t + 1}") M
+						input.volume.form-range(type="range", min="0", max="100", value="#{track.volume}", title="#{view.t(`grid.volume`)}", aria-label="#{view.t(`grid.volume`)} #{t + 1}")
+	#status.mb-3.text-secondary(role="status", aria-live="polite")= view.t("app.startHint")
+	.row.row-cards
+		.col-lg-5
+			.card.h-100
+				.card-header
+					h2.card-title= view.t("patterns.title")
+				.card-body
+					form#pattern-form(hx-post="/patterns", hx-target="#pattern-list", action="/export", method="get")
+						label.form-label(for="pattern-name")= view.t("patterns.name")
+						input#pattern-name.form-control.mb-2(name="name", value="#{view.patternName}", maxlength="64", autocomplete="off", spellcheck="false")
+						.btn-list.mb-3
+							button#save.btn.btn-primary(type="submit", title="#{view.t(`patterns.saveTip`)}")= view.t("patterns.save")
+							button.btn(type="button", hx-post="/clear", hx-swap="none")= view.t("patterns.clear")
+							- if (view.desktop)
+								button#export.btn(type="button", hx-post="/export", hx-swap="none", hx-include="#pattern-form", hx-disabled-elt="this")= view.t("patterns.exportWav")
+							- else
+								a#export.btn(href="/export?name=#{view.patternName}", download)= view.t("patterns.exportWav")
+					#pattern-list.list-group.pattern-list
+						include _patterns
+		.col-lg-7
+			.card.h-100
+				.card-header
+					h2.card-title= view.t("text.title")
+				.card-body
+					form#text-form(hx-post="/text", hx-swap="none")
+						#text-area.mb-2
+							include _text
+						.btn-list
+							button.btn(type="button", hx-get="/text", hx-target="#text-area", hx-params="none")= view.t("text.fromGrid")
+							button.btn(type="submit")= view.t("text.toGrid")
+							button#copy.btn(type="button", data-done="#{view.t(`status.copied`)}")= view.t("text.copy")
+		.col-12
+			.card
+				.card-header
+					h2.card-title MIDI
+					.card-subtitle.ms-auto(title="#{view.t(`midi.infoTip`)}")
+						- if (view.state.midiAvailable)
+							span= view.t("midi.events")
+							| 
+							output#midi-events= view.state.midiEvents
+						- else
+							span= view.t("midi.unavailable")
+				.card-body.d-flex.flex-wrap.align-items-end.gap-3
+					- if (view.state.midiAvailable)
+						form#midi-form.d-flex.flex-wrap.align-items-end.gap-2(hx-target="#midi-sources", hx-post="/midi/connect")
+							#midi-sources
+								include _midi
+							button.btn(type="button", hx-get="/midi", hx-params="none", title="#{view.t(`midi.refresh`)}", aria-label="#{view.t(`midi.refresh`)}") ↻
+							button.btn(type="submit")= view.t("midi.connect")
+							button.btn(type="button", hx-post="/midi/disconnect")= view.t("midi.disconnect")
+					div
+						label.form-label(for="base-note")= view.t("midi.baseNote")
+						.d-flex.align-items-center.gap-2
+							input#base-note.form-control(type="number", min="0", max="#{view.maxBaseNote}", value="#{view.state.midiBaseNote}", title="#{view.t(`midi.baseNoteTip`)}")
+							output#base-note-range.text-secondary.text-nowrap(for="base-note")

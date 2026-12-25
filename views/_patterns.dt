@@ -1,0 +1,7 @@
+- foreach (p; view.patterns)
+	.list-group-item.d-flex.align-items-center.p-0(class="#{p == view.patternName ? `active` : ``}")
+		button.flex-fill.text-start.btn-plain(type="button", hx-post="/patterns/load", hx-target="#pattern-list", hx-vals='{"name":"#{p}"}', title="#{view.t(`patterns.load`)}")= p
+		button.btn-plain.text-danger(type="button", hx-post="/patterns/delete", hx-target="#pattern-list", hx-vals='{"name":"#{p}"}', hx-confirm="#{view.t(`patterns.confirmDelete`, p)}", title="#{view.t(`patterns.delete`)}", aria-label="#{view.t(`patterns.delete`)}: #{p}") ✕
+- if (!view.patterns.length)
+	.list-group-item.text-secondary= view.t("patterns.none")
+include _status

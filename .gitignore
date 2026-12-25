@@ -1,0 +1,8 @@
+.dub/
+.yamlink/
+.ui5-tools/
+build/
+# alte Programmdateien; der alte Quelltext in legacy/ bleibt versioniert
+/legacy/drummachine
+/legacy/drummachine-test-application
+data/patterns/*.wav

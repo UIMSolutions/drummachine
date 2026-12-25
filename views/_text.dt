@@ -1,0 +1,2 @@
+textarea#pattern-text.form-control.font-monospace(name="text", rows="10", spellcheck="false", aria-label="#{view.t(`text.title`)}")= view.patternText
+include _status

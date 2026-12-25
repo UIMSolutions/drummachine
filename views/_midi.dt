@@ -1,0 +1,7 @@
+label.form-label(for="midi-source")= view.t("midi.source")
+select#midi-source.form-select(name="source")
+	- foreach (s; view.midiSources)
+		option(value="#{view.sourceId(s)}")= (s.connected ? "✔ " : "") ~ s.name
+	- if (!view.midiSources.length)
+		option(value="")= view.t("midi.none")
+include _status
